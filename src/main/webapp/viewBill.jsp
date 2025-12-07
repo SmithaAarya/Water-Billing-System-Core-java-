@@ -1,0 +1,32 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<html>
+<head>
+    <title>View Water Bill</title>
+    <style>
+        body { font-family: Arial; margin: 50px; }
+        .form-container { max-width: 400px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        input[type=submit] { background: #2196F3; color: white; font-size: 16px; cursor: pointer; }
+        input[type=submit]:hover { background: #1976D2; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>View Water Bill</h2>
+        <form method="POST" action="MainServlet">
+            <input type="hidden" name="operation" value="view">
+            
+            Consumer Number: <input type="number" name="consumerNumber" required><br>
+            Month: <select name="billMonth" required>
+                <option value="">Select Month</option>
+                <option>Jan</option><option>Feb</option><option>Mar</option><option>Apr</option>
+                <option>May</option><option>Jun</option><option>Jul</option><option>Aug</option>
+                <option>Sep</option><option>Oct</option><option>Nov</option><option>Dec</option>
+            </select><br>
+            Year: <input type="number" name="year" min="2000" max="2030" required><br>
+            
+            <input type="submit" value="View Bill">
+        </form>
+    </div>
+</body>
+</html>
